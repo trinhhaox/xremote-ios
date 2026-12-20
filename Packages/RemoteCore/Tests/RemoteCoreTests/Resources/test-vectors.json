@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "name": "move-center",
+      "type": "move",
+      "modifiers": 0,
+      "x": 0.5,
+      "y": 0.5,
+      "seq": 1,
+      "hex": "01000080008001000000"
+    },
+    {
+      "name": "move-clamped",
+      "type": "move",
+      "modifiers": 1,
+      "x": -0.2,
+      "y": 1.3,
+      "seq": 2,
+      "hex": "01010000ffff02000000"
+    },
+    {
+      "name": "move-max-seq",
+      "type": "move",
+      "modifiers": 0,
+      "x": 0.25,
+      "y": 0.75,
+      "seq": 4294967295,
+      "hex": "01000040ffbfffffffff"
+    },
+    {
+      "name": "left-down",
+      "type": "down",
+      "modifiers": 0,
+      "button": 0,
+      "x": 0.2,
+      "y": 0.4,
+      "seq": 3,
+      "hex": "0200003333666603000000"
+    },
+    {
+      "name": "left-up",
+      "type": "up",
+      "modifiers": 0,
+      "button": 0,
+      "x": 0.2,
+      "y": 0.4,
+      "seq": 4,
+      "hex": "0300003333666604000000"
+    },
+    {
+      "name": "right-down-control",
+      "type": "down",
+      "modifiers": 2,
+      "button": 2,
+      "x": 1,
+      "y": 0,
+      "seq": 5,
+      "hex": "020202ffff000005000000"
+    },
+    {
+      "name": "wheel-down-pixels",
+      "type": "wheel",
+      "modifiers": 0,
+      "flags": 3,
+      "x": 0.5,
+      "y": 0.5,
+      "dx": 0,
+      "dy": 40,
+      "hex": "040003008000800000000000002042"
+    },
+    {
+      "name": "wheel-left-no-position",
+      "type": "wheel",
+      "modifiers": 0,
+      "flags": 1,
+      "x": 0,
+      "y": 0,
+      "dx": -12.5,
+      "dy": 0,
+      "hex": "04000100000000000048c100000000"
+    },
+    {
+      "name": "meta-down",
+      "type": "keydown",
+      "modifiers": 8,
+      "repeat": false,
+      "code": "MetaLeft",
+      "hex": "050800084d6574614c656674"
+    },
+    {
+      "name": "c-down-command",
+      "type": "keydown",
+      "modifiers": 8,
+      "repeat": false,
+      "code": "KeyC",
+      "hex": "050800044b657943"
+    },
+    {
+      "name": "meta-up",
+      "type": "keyup",
+      "modifiers": 0,
+      "repeat": false,
+      "code": "MetaLeft",
+      "hex": "060000084d6574614c656674"
+    },
+    {
+      "name": "arrow-repeat",
+      "type": "keydown",
+      "modifiers": 0,
+      "repeat": true,
+      "code": "ArrowLeft",
+      "hex": "050001094172726f774c656674"
+    }
+  ],
+  "rejectedFrames": [
+    {
+      "name": "empty",
+      "hex": ""
+    },
+    {
+      "name": "unknown-opcode",
+      "hex": "0700"
+    },
+    {
+      "name": "move-short",
+      "hex": "010000000000010000"
+    },
+    {
+      "name": "move-long",
+      "hex": "0100000000000100000000"
+    },
+    {
+      "name": "wheel-nan",
+      "hex": "040003000000000000c07f00000000"
+    },
+    {
+      "name": "key-empty-code",
+      "hex": "05000000"
+    },
+    {
+      "name": "key-length-mismatch",
+      "hex": "050000054b657941"
+    }
+  ],
+  "sequence": [
+    {
+      "previous": 0,
+      "next": 1
+    },
+    {
+      "previous": 1,
+      "next": 2
+    },
+    {
+      "previous": 4294967295,
+      "next": 1
+    }
+  ],
+  "tokens": [
+    {
+      "input": "7K3QXD",
+      "normalized": "7K3QXD"
+    },
+    {
+      "input": "7k3-qxd",
+      "normalized": "7K3QXD"
+    },
+    {
+      "input": " 7k3 qxd ",
+      "normalized": "7K3QXD"
+    },
+    {
+      "input": "oil-abc",
+      "normalized": "011ABC"
+    }
+  ],
+  "links": [
+    {
+      "input": "HTTP://192.168.1.20:7444/T/7K3QXD",
+      "mode": "direct",
+      "origin": "http://192.168.1.20:7444",
+      "token": "7K3QXD"
+    },
+    {
+      "input": "http://192.168.1.20:7444/t/7K3QXD",
+      "mode": "direct",
+      "origin": "http://192.168.1.20:7444",
+      "token": "7K3QXD"
+    },
+    {
+      "input": "http://192.168.1.20:7444/?token=legacy-Long_Token",
+      "mode": "direct",
+      "origin": "http://192.168.1.20:7444",
+      "token": "legacy-Long_Token"
+    },
+    {
+      "input": "https://may-a.example.ts.net:7443/",
+      "mode": "tailscale",
+      "origin": "https://may-a.example.ts.net:7443",
+      "token": null
+    }
+  ]
+}

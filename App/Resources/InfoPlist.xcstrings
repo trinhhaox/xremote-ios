@@ -1,0 +1,54 @@
+{
+  "sourceLanguage": "vi",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xremote dùng mạng nội bộ để kết nối với máy tính của bạn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xremote uses your local network to connect to your computer."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xremote dùng camera để quét mã QR hiện trên máy tính của bạn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xremote uses the camera to scan the QR code shown on your computer."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xremote chỉ phát âm thanh từ máy tính, không thu âm bằng micro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xremote only plays sound from your computer and never records with the microphone."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,1661 @@
+{
+  "sourceLanguage" : "vi",
+  "strings" : {
+    "" : {
+      "shouldTranslate" : false
+    },
+    "%@" : {
+      "shouldTranslate" : false
+    },
+    "%@ sẽ biến khỏi danh sách. Muốn dùng lại, bạn thêm máy từ đầu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ will disappear from the list. To use it again, add it from the start."
+          }
+        }
+      }
+    },
+    "%lld tệp vừa sao chép trên máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld files copied on the computer"
+          }
+        }
+      }
+    },
+    "Bàn di chuột" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad"
+          }
+        }
+      }
+    },
+    "Bàn phím" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyboard"
+          }
+        }
+      }
+    },
+    "Bấm Kết nối" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Connect"
+          }
+        }
+      }
+    },
+    "Bấm chuột" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click"
+          }
+        }
+      }
+    },
+    "Bấm chuột phải" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right-click"
+          }
+        }
+      }
+    },
+    "Bật kết nối trực tiếp trong Xremote trên máy tính, rồi quét mã QR." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on direct connections in Xremote on the computer, then scan the QR code."
+          }
+        }
+      }
+    },
+    "Bật quyền Ghi màn hình cho Xremote trong Cài đặt hệ thống của máy tính." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Screen Recording for Xremote in System Settings on the computer."
+          }
+        }
+      }
+    },
+    "Bật, tắt bàn phím" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show or hide the keyboard"
+          }
+        }
+      }
+    },
+    "Bỏ qua" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
+          }
+        }
+      }
+    },
+    "Bộ nhớ tạm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboard"
+          }
+        }
+      }
+    },
+    "Cao" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
+          }
+        }
+      }
+    },
+    "Cho phép Ghi màn hình và Trợ năng khi được hỏi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Screen Recording and Accessibility when asked."
+          }
+        }
+      }
+    },
+    "Cho phép Xremote dùng camera trong Cài đặt, hoặc quay lại và nhập địa chỉ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Xremote to use the camera in Settings, or go back and type the address."
+          }
+        }
+      }
+    },
+    "Chuẩn nén" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video codec"
+          }
+        }
+      }
+    },
+    "Chuột phải" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right button"
+          }
+        }
+      }
+    },
+    "Chuột trái" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left button"
+          }
+        }
+      }
+    },
+    "Chuột ảo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtual mouse"
+          }
+        }
+      }
+    },
+    "Chưa có tệp nào" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No files yet"
+          }
+        }
+      }
+    },
+    "Chưa được dùng camera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera access is off"
+          }
+        }
+      }
+    },
+    "Chạm hai lần vào chỗ nhập chữ. Chạm hai lần nữa để ẩn." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap a text field. Double-tap again to hide it."
+          }
+        }
+      }
+    },
+    "Chạm hai ngón cùng lúc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap with two fingers."
+          }
+        }
+      }
+    },
+    "Chạm một lần. Máy tính bấm tại vị trí con trỏ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap once. The computer clicks where the pointer is."
+          }
+        }
+      }
+    },
+    "Chạm trực tiếp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direct touch"
+          }
+        }
+      }
+    },
+    "Chạm vào đâu, máy tính bấm đúng chỗ đó." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The computer clicks exactly where you tap."
+          }
+        }
+      }
+    },
+    "Chạm đúng chỗ bạn muốn bấm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the spot you want to click."
+          }
+        }
+      }
+    },
+    "Chất lượng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quality"
+          }
+        }
+      }
+    },
+    "Chỉ xem được: máy tính chưa cấp quyền Trợ năng cho Xremote." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View only: the computer hasn’t given Xremote Accessibility access."
+          }
+        }
+      }
+    },
+    "Chụm hoặc mở hai ngón." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinch or spread two fingers."
+          }
+        }
+      }
+    },
+    "Chữ bạn sao chép trên máy tính trong lúc kết nối sẽ dán được trên thiết bị này. Chiều ngược lại dùng nút Dán sang máy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text you copy on the computer while connected can be pasted on this device. For the other way, use Paste to computer."
+          }
+        }
+      }
+    },
+    "Con lăn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scroll wheel"
+          }
+        }
+      }
+    },
+    "Cuộn trang" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scroll"
+          }
+        }
+      }
+    },
+    "Cài Tailscale trên cả hai máy và đăng nhập cùng tài khoản, rồi chép địa chỉ trong Xremote trên máy tính." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Tailscale on both devices, sign in to the same account, then copy the address from Xremote on the computer."
+          }
+        }
+      }
+    },
+    "Cài đặt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Cách điều khiển" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control style"
+          }
+        }
+      }
+    },
+    "Cùng mạng Wi-Fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the same Wi-Fi"
+          }
+        }
+      }
+    },
+    "Cần một máy khác đang bật Xremote, cùng mạng với máy này và kết nối qua Tailscale." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This needs another computer running Xremote, on the same network as this one and connected through Tailscale."
+          }
+        }
+      }
+    },
+    "Cử chỉ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestures"
+          }
+        }
+      }
+    },
+    "Cử chỉ điều khiển" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control gestures"
+          }
+        }
+      }
+    },
+    "Di chuyển con trỏ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the pointer"
+          }
+        }
+      }
+    },
+    "Di chuyển hình" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the picture"
+          }
+        }
+      }
+    },
+    "Di chuyển, bấm, kéo thả, phóng to" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move, click, drag, zoom"
+          }
+        }
+      }
+    },
+    "Dán sang máy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste to computer"
+          }
+        }
+      }
+    },
+    "Dùng %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used %@"
+          }
+        }
+      }
+    },
+    "Dùng mã 6 ký tự" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a 6-character code"
+          }
+        }
+      }
+    },
+    "F%lld" : {
+      "shouldTranslate" : false
+    },
+    "Fn" : {
+      "shouldTranslate" : false
+    },
+    "Giấy phép mã nguồn mở" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open source licenses"
+          }
+        }
+      }
+    },
+    "Giữ một ngón tới khi máy rung, rồi kéo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold one finger until you feel a tap, then drag."
+          }
+        }
+      }
+    },
+    "Gửi tệp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send files"
+          }
+        }
+      }
+    },
+    "Gửi ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send photos"
+          }
+        }
+      }
+    },
+    "Hoặc nhập địa chỉ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or type the address"
+          }
+        }
+      }
+    },
+    "Huỷ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Hình ảnh và âm thanh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video and sound"
+          }
+        }
+      }
+    },
+    "Hình ảnh và điều khiển vẫn được mã hoá, nhưng người cùng mạng có thể đọc mã truy cập và chiếm phiên. Chỉ dùng trong mạng bạn tin cậy. Kết nối qua Tailscale không có rủi ro này." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video and input are still encrypted, but someone on the same network could read the access code and take over the session. Use this only on networks you trust. Connecting through Tailscale avoids this risk."
+          }
+        }
+      }
+    },
+    "Hỗ trợ qua Zalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support on Zalo"
+          }
+        }
+      }
+    },
+    "Khung hình mỗi giây" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frames per second"
+          }
+        }
+      }
+    },
+    "Không chuyển được" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer failed"
+          }
+        }
+      }
+    },
+    "Không dán được sang máy tính." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t paste to the computer."
+          }
+        }
+      }
+    },
+    "Không gửi được tín hiệu đánh thức." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t send the wake signal."
+          }
+        }
+      }
+    },
+    "Không kết nối được" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t connect"
+          }
+        }
+      }
+    },
+    "Không thấy máy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not found"
+          }
+        }
+      }
+    },
+    "Kiểm tra hai thiết bị cùng mạng, và Xremote được phép dùng Mạng cục bộ trong Cài đặt của iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check that both devices are on the same network, and that Xremote has Local Network access in iPhone Settings."
+          }
+        }
+      }
+    },
+    "Kiểm tra máy tính đang bật, Xremote đang chạy và Tailscale đã bật trên cả hai thiết bị." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check that the computer is on, Xremote is running, and Tailscale is connected on both devices."
+          }
+        }
+      }
+    },
+    "Kéo hai ngón cùng chiều khi hình đang phóng to." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag two fingers together while zoomed in."
+          }
+        }
+      }
+    },
+    "Kéo hai ngón lên hoặc xuống." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag two fingers up or down."
+          }
+        }
+      }
+    },
+    "Kéo một ngón lên hoặc xuống." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag one finger up or down."
+          }
+        }
+      }
+    },
+    "Kéo một ngón ở bất kỳ đâu trên màn hình." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag one finger anywhere on the screen."
+          }
+        }
+      }
+    },
+    "Kéo thả" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag and drop"
+          }
+        }
+      }
+    },
+    "Kết nối" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect"
+          }
+        }
+      }
+    },
+    "Kết nối chậm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slow connection"
+          }
+        }
+      }
+    },
+    "Kết nối lại" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect again"
+          }
+        }
+      }
+    },
+    "Kết nối trung bình" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fair connection"
+          }
+        }
+      }
+    },
+    "Kết nối tốt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good connection"
+          }
+        }
+      }
+    },
+    "Lâu hơn bình thường. Kiểm tra máy tính có đang bật không." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is taking longer than usual. Check that the computer is on."
+          }
+        }
+      }
+    },
+    "Lưu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Lưu hoặc chia sẻ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save or share"
+          }
+        }
+      }
+    },
+    "Lấy địa chỉ ở đâu?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where do I find the address?"
+          }
+        }
+      }
+    },
+    "Màn hình" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Displays"
+          }
+        }
+      }
+    },
+    "Màn hình là bàn di chuột: con trỏ đi theo ngón tay, không nhảy tới chỗ chạm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The screen is a trackpad: the pointer follows your finger and does not jump to where you tap."
+          }
+        }
+      }
+    },
+    "Màn hình máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer screen"
+          }
+        }
+      }
+    },
+    "Máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computers"
+          }
+        }
+      }
+    },
+    "Máy tính chưa cho phép ghi màn hình" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen recording is off on the computer"
+          }
+        }
+      }
+    },
+    "Máy tính không có màn hình nào" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The computer has no display"
+          }
+        }
+      }
+    },
+    "Máy tính tạm từ chối" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The computer is refusing attempts for now"
+          }
+        }
+      }
+    },
+    "Máy tính từ chối kết nối" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The computer refused the connection"
+          }
+        }
+      }
+    },
+    "Máy tính đang điều khiển thiết bị này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The computer is controlling this device"
+          }
+        }
+      }
+    },
+    "Máy tính đã đổi chiều điều khiển" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The computer switched control direction"
+          }
+        }
+      }
+    },
+    "Mã 6 ký tự hiện trong Xremote trên máy tính." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 6-character code shown in Xremote on the computer."
+          }
+        }
+      }
+    },
+    "Mã của tôi dài hơn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My code is longer"
+          }
+        }
+      }
+    },
+    "Mã hiện trong ứng dụng Xremote trên máy tính." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xremote on the computer shows it."
+          }
+        }
+      }
+    },
+    "Mã không đúng hoặc đã được đổi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code is wrong or has been changed."
+          }
+        }
+      }
+    },
+    "Mã truy cập" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Access code"
+          }
+        }
+      }
+    },
+    "Mũi tên lên" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up arrow"
+          }
+        }
+      }
+    },
+    "Mũi tên phải" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right arrow"
+          }
+        }
+      }
+    },
+    "Mũi tên trái" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left arrow"
+          }
+        }
+      }
+    },
+    "Mũi tên xuống" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Down arrow"
+          }
+        }
+      }
+    },
+    "Mạng nội bộ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local network"
+          }
+        }
+      }
+    },
+    "Mạng nội bộ không mã hoá mã truy cập" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The access code isn’t encrypted on a local network"
+          }
+        }
+      }
+    },
+    "Mạng vừa bị ngắt. Phiên sẽ tiếp tục khi có mạng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The network dropped. The session continues when it is back."
+          }
+        }
+      }
+    },
+    "Mỗi lúc chỉ một thiết bị xem được máy tính này." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only one device at a time can view this computer."
+          }
+        }
+      }
+    },
+    "Mở Cài đặt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "Mở Xremote trên máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Xremote on the computer"
+          }
+        }
+      }
+    },
+    "Mở Xremote trên máy tính để hiện mã QR." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Xremote on the computer to show the QR code."
+          }
+        }
+      }
+    },
+    "Mở nắp máy hoặc cắm màn hình, rồi thử lại." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the lid or plug in a display, then try again."
+          }
+        }
+      }
+    },
+    "Ngắt kết nối" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnect"
+          }
+        }
+      }
+    },
+    "Nhận chữ sao chép trên máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive text copied on the computer"
+          }
+        }
+      }
+    },
+    "Nhập mã truy cập" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the access code"
+          }
+        }
+      }
+    },
+    "Nhập địa chỉ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the address"
+          }
+        }
+      }
+    },
+    "Những lần sau chỉ cần một lần bấm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next time it takes a single tap."
+          }
+        }
+      }
+    },
+    "Nếu đổi chiều, phiên hiện tại của máy tính sẽ dừng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you switch, the computer’s current session will end."
+          }
+        }
+      }
+    },
+    "Phiên bản" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "Phóng to, thu nhỏ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in and out"
+          }
+        }
+      }
+    },
+    "Quét mã QR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan QR code"
+          }
+        }
+      }
+    },
+    "Quét mã trên máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the code on the computer"
+          }
+        }
+      }
+    },
+    "Sẵn sàng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        }
+      }
+    },
+    "Tailscale" : {
+      "shouldTranslate" : false
+    },
+    "Thay đổi có hiệu lực từ lần kết nối sau." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes apply the next time you connect."
+          }
+        }
+      }
+    },
+    "Thiết bị khác đã kết nối" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another device connected"
+          }
+        }
+      }
+    },
+    "Thu gọn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapse"
+          }
+        }
+      }
+    },
+    "Thêm máy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add computer"
+          }
+        }
+      }
+    },
+    "Thông số" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistics"
+          }
+        }
+      }
+    },
+    "Thử lại" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        }
+      }
+    },
+    "Thử lại sau %lld giây." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again in %lld seconds."
+          }
+        }
+      }
+    },
+    "Tiếp tục" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
+    },
+    "Tiết kiệm dữ liệu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data saver"
+          }
+        }
+      }
+    },
+    "Tuỳ chọn máy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer options"
+          }
+        }
+      }
+    },
+    "Tên máy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer name"
+          }
+        }
+      }
+    },
+    "Tải về" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        }
+      }
+    },
+    "Tệp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files"
+          }
+        }
+      }
+    },
+    "Tệp gửi đi và tải về trong phiên này sẽ hiện ở đây." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files sent and received in this session appear here."
+          }
+        }
+      }
+    },
+    "Tốc độ con trỏ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointer speed"
+          }
+        }
+      }
+    },
+    "Tự động" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "Xem màn hình, dùng chuột và bàn phím máy tính ngay trên thiết bị này." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the screen and use the computer's mouse and keyboard from this device."
+          }
+        }
+      }
+    },
+    "Xong" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Xoá" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Xoá danh sách" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear list"
+          }
+        }
+      }
+    },
+    "Xoá máy này?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this computer?"
+          }
+        }
+      }
+    },
+    "Xoá phía sau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward delete"
+          }
+        }
+      }
+    },
+    "may-tinh.ten-mang.ts.net" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "my-computer.my-network.ts.net"
+          }
+        }
+      }
+    },
+    "Âm thanh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound"
+          }
+        }
+      }
+    },
+    "Âm thanh của máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer sound"
+          }
+        }
+      }
+    },
+    "Đang chờ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting"
+          }
+        }
+      }
+    },
+    "Đang kiểm tra…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking…"
+          }
+        }
+      }
+    },
+    "Đang kết nối tới %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to %@"
+          }
+        }
+      }
+    },
+    "Đang nối lại…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnecting…"
+          }
+        }
+      }
+    },
+    "Đang đo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measuring…"
+          }
+        }
+      }
+    },
+    "Điều khiển" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controls"
+          }
+        }
+      }
+    },
+    "Điều khiển khác" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More controls"
+          }
+        }
+      }
+    },
+    "Điều khiển máy tính từ xa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control your computer remotely"
+          }
+        }
+      }
+    },
+    "Đánh thức" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake"
+          }
+        }
+      }
+    },
+    "Đánh thức máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake computer"
+          }
+        }
+      }
+    },
+    "Đây là chính thiết bị này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the device you are using"
+          }
+        }
+      }
+    },
+    "Đã chuyển" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfers"
+          }
+        }
+      }
+    },
+    "Đã gửi tín hiệu. Máy có thể mất khoảng một phút để sẵn sàng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signal sent. The computer may need about a minute to be ready."
+          }
+        }
+      }
+    },
+    "Đã lưu vào Tải về trên máy tính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to Downloads on the computer"
+          }
+        }
+      }
+    },
+    "Đã tải xong. Lưu lại trước khi ngắt kết nối." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded. Save it before you disconnect."
+          }
+        }
+      }
+    },
+    "Đóng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Đưa mã QR trên máy tính vào khung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point the frame at the QR code on the computer"
+          }
+        }
+      }
+    },
+    "Địa chỉ http:// chỉ dùng được trong mạng nội bộ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "http:// addresses only work on a local network."
+          }
+        }
+      }
+    },
+    "Địa chỉ này không hợp lệ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This address isn’t valid."
+          }
+        }
+      }
+    },
+    "Địa chỉ này không phải máy chạy Xremote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This address isn’t a computer running Xremote"
+          }
+        }
+      }
+    },
+    "Đổi chiều điều khiển" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch direction"
+          }
+        }
+      }
+    },
+    "Đổi tên" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        }
+      }
+    },
+    "Ẩn bàn phím" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide keyboard"
+          }
+        }
+      }
+    },
+    "Ở bất kỳ đâu, qua Tailscale" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From anywhere, with Tailscale"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
