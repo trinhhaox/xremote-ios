@@ -19,30 +19,93 @@ struct VirtualMouse: UIViewRepresentable {
     func updateUIView(_ view: VirtualMouseView, context: Context) {}
 }
 
+/// Shaped like a mouse seen from above: two buttons with the wheel between them, and the palm rest below.
 final class VirtualMouseView: UIView {
-    /// Small enough to stay clear of gestures, with targets still above the 44 points Apple asks for.
-    static let size = CGSize(width: 184, height: 52)
+    /// Big enough to hit without looking; the palm rest carries no action, so it is safe to touch.
+    static let size = CGSize(width: 104, height: 150)
+    private static let buttonShare: CGFloat = 0.5
+    private let body = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterialDark))
+    private let outline = CAShapeLayer()
+    private let seams = CAShapeLayer()
+    private let left: MouseKey
+    private let right: MouseKey
+    private let wheel: MouseWheel
 
     init(screen: ScreenHandle) {
-        super.init(frame: .zero)
-        layer.cornerRadius = Self.size.height / 2
-        layer.cornerCurve = .continuous
-        clipsToBounds = true
-        let left = MouseKey(button: .left, label: String(localized: "Chuột trái"), screen: screen)
-        let right = MouseKey(button: .right, label: String(localized: "Chuột phải"), screen: screen)
-        let wheel = MouseWheel(screen: screen)
-        let row = UIStackView(arrangedSubviews: [left, wheel, right])
-        row.spacing = 1
-        row.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(row)
-        NSLayoutConstraint.activate([
-            row.topAnchor.constraint(equalTo: topAnchor), row.bottomAnchor.constraint(equalTo: bottomAnchor),
-            row.leadingAnchor.constraint(equalTo: leadingAnchor), row.trailingAnchor.constraint(equalTo: trailingAnchor),
-            wheel.widthAnchor.constraint(equalToConstant: 46), left.widthAnchor.constraint(equalTo: right.widthAnchor)
-        ])
+        left = MouseKey(button: .left, label: String(localized: "Chuột trái", bundle: AppLanguageChoice.current.bundle), screen: screen)
+        right = MouseKey(button: .right, label: String(localized: "Chuột phải", bundle: AppLanguageChoice.current.bundle), screen: screen)
+        wheel = MouseWheel(screen: screen)
+        super.init(frame: CGRect(origin: .zero, size: Self.size))
+        body.backgroundColor = UIColor.black.withAlphaComponent(0.25)
+        body.isUserInteractionEnabled = false
+        addSubview(body)
+        for key in [left, right, wheel] { addSubview(key) }
+        seams.strokeColor = UIColor.white.withAlphaComponent(0.28).cgColor
+        seams.lineWidth = 1.5
+        seams.lineCap = .round
+        seams.fillColor = nil
+        outline.strokeColor = UIColor.white.withAlphaComponent(0.35).cgColor
+        outline.lineWidth = 1.5
+        outline.fillColor = nil
+        layer.addSublayer(seams)
+        layer.addSublayer(outline)
+        layer.shadowColor = UIColor.black.cgColor
+        layer.shadowOpacity = 0.35
+        layer.shadowRadius = 10
+        layer.shadowOffset = CGSize(width: 0, height: 4)
     }
 
     @available(*, unavailable) required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    /// A rounded body, slightly narrower at the front like a real mouse.
+    private func shape(in rect: CGRect) -> UIBezierPath {
+        let w = rect.width, h = rect.height, inset = w * 0.06
+        let path = UIBezierPath()
+        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
+        path.addCurve(to: CGPoint(x: rect.maxX, y: rect.minY + h * 0.42),
+                      controlPoint1: CGPoint(x: rect.midX + w * 0.42 - inset, y: rect.minY),
+                      controlPoint2: CGPoint(x: rect.maxX, y: rect.minY + h * 0.16))
+        path.addCurve(to: CGPoint(x: rect.midX, y: rect.maxY),
+                      controlPoint1: CGPoint(x: rect.maxX, y: rect.minY + h * 0.8),
+                      controlPoint2: CGPoint(x: rect.midX + w * 0.4, y: rect.maxY))
+        path.addCurve(to: CGPoint(x: rect.minX, y: rect.minY + h * 0.42),
+                      controlPoint1: CGPoint(x: rect.midX - w * 0.4, y: rect.maxY),
+                      controlPoint2: CGPoint(x: rect.minX, y: rect.minY + h * 0.8))
+        path.addCurve(to: CGPoint(x: rect.midX, y: rect.minY),
+                      controlPoint1: CGPoint(x: rect.minX, y: rect.minY + h * 0.16),
+                      controlPoint2: CGPoint(x: rect.midX - w * 0.42 + inset, y: rect.minY))
+        path.close()
+        return path
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let path = shape(in: bounds)
+        body.frame = bounds
+        body.layer.mask = clip(path, offset: .zero)
+        let split = bounds.height * Self.buttonShare
+        left.frame = CGRect(x: 0, y: 0, width: bounds.midX, height: split)
+        right.frame = CGRect(x: bounds.midX, y: 0, width: bounds.midX, height: split)
+        // Each button is clipped to the body, so pressing lights up only inside the mouse.
+        for key in [left, right] { key.layer.mask = clip(path, offset: key.frame.origin) }
+        wheel.frame = CGRect(x: bounds.midX - 17, y: 12, width: 34, height: split - 24)
+        outline.path = path.cgPath
+        layer.shadowPath = path.cgPath
+        let lines = UIBezierPath()
+        lines.move(to: CGPoint(x: bounds.midX, y: 4))
+        lines.addLine(to: CGPoint(x: bounds.midX, y: split))
+        lines.move(to: CGPoint(x: 2, y: split))
+        lines.addLine(to: CGPoint(x: bounds.maxX - 2, y: split))
+        seams.path = lines.cgPath
+        seams.mask = clip(path, offset: .zero)
+    }
+
+    private func clip(_ path: UIBezierPath, offset: CGPoint) -> CAShapeLayer {
+        let layer = CAShapeLayer()
+        layer.path = path.cgPath
+        layer.frame = CGRect(origin: CGPoint(x: -offset.x, y: -offset.y), size: bounds.size)
+        return layer
+    }
 }
 
 /// Follows one finger from touch to lift, also when it leaves the control.
@@ -61,11 +124,14 @@ private class MouseControl: UIView {
 
     @available(*, unavailable) required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
+    /// How the control looks when no finger is on it.
+    var restingAlpha: CGFloat { 0 }
+
     func began() {}
     func moved(by translation: CGPoint, at time: TimeInterval) {}
     func ended(at time: TimeInterval) {}
 
-    private func showFinger(_ isDown: Bool) { backgroundColor = UIColor.white.withAlphaComponent(isDown ? 0.36 : 0.14) }
+    func showFinger(_ isDown: Bool) { backgroundColor = UIColor.white.withAlphaComponent(isDown ? 0.3 : restingAlpha) }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard finger == nil, let touch = touches.first else { return }
@@ -140,6 +206,7 @@ private final class MouseWheel: MouseControl {
     /// The wheel is short, so it turns further than the finger moves.
     private static let gain: CGFloat = 3
     private static let notch: CGFloat = 9
+    override var restingAlpha: CGFloat { 0.16 }
     private let notches = CAReplicatorLayer()
     private let notchLine = CALayer()
     private var turn: CGFloat = 0
@@ -147,9 +214,14 @@ private final class MouseWheel: MouseControl {
     private var lastMove: TimeInterval = 0
 
     init(screen: ScreenHandle) {
-        super.init(label: String(localized: "Con lăn"), screen: screen)
+        super.init(label: String(localized: "Con lăn", bundle: AppLanguageChoice.current.bundle), screen: screen)
         accessibilityTraits = .adjustable
         clipsToBounds = true
+        layer.cornerRadius = 17
+        layer.cornerCurve = .continuous
+        layer.borderWidth = 1
+        layer.borderColor = UIColor.white.withAlphaComponent(0.3).cgColor
+        showFinger(false)
         notchLine.backgroundColor = UIColor.white.withAlphaComponent(0.45).cgColor
         notchLine.cornerRadius = 1
         notches.addSublayer(notchLine)
@@ -167,7 +239,7 @@ private final class MouseWheel: MouseControl {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         let shift = turn.truncatingRemainder(dividingBy: Self.notch)
-        notchLine.frame = CGRect(x: 14, y: (shift < 0 ? shift + Self.notch : shift) - Self.notch / 2, width: max(0, bounds.width - 28), height: 2)
+        notchLine.frame = CGRect(x: 10, y: (shift < 0 ? shift + Self.notch : shift) - Self.notch / 2, width: max(0, bounds.width - 20), height: 2)
         CATransaction.commit()
     }
 

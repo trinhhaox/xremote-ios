@@ -1,14 +1,18 @@
 import RemoteCore
 import SwiftUI
 
-enum HostAction { case connect, wake, rename, remove }
+enum HostAction { case connect, turnOnTailscale, wake, rename, remove }
 
 /// One computer: its state at a glance and the one action that makes sense now.
 struct HostCard: View {
     let host: SavedHost
     let presence: HostMonitor.Presence
+    /// The computer is only reachable through Tailscale, which is off or not installed.
+    let needsTailscale: Bool
     let perform: (HostAction) -> Void
+    @Environment(TailscaleControl.self) private var tailscale
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -39,7 +43,7 @@ struct HostCard: View {
                 Image(systemName: host.address.mode == .tailscale ? "network" : "wifi")
             }
             if let date = host.lastConnected {
-                Label { Text("Dùng \(date.formatted(.relative(presentation: .named)))") } icon: { Image(systemName: "clock") }
+                Label { Text("Dùng \(date.formatted(.relative(presentation: .named).locale(locale)))") } icon: { Image(systemName: "clock") }
             }
         }
         .labelStyle(DetailLabelStyle())
@@ -47,6 +51,11 @@ struct HostCard: View {
 
     @ViewBuilder private var mainButton: some View {
         switch presence {
+        case .missing where needsTailscale:
+            Button { perform(.turnOnTailscale) } label: {
+                Label(tailscale.state == .missing ? "Cài Tailscale" : "Bật Tailscale", systemImage: tailscale.state == .missing ? "arrow.down.circle" : "power")
+            }
+            .buttonStyle(.primary)
         case .ready:
             Button { perform(.connect) } label: { Label("Kết nối", systemImage: "cursorarrow.rays") }.buttonStyle(.primary)
         case .checking:

@@ -47,5 +47,6 @@ Xem [cách đưa lên TestFlight](docs/testflight.md).
 | `App/Transfer` | Gửi và nhận tệp |
 | `App/Hosts` | Danh sách máy, thêm máy, quét QR |
 | `App/Settings` | Cài đặt |
+| `App/Tailscale` | Trạng thái Tailscale, bật tắt qua Phím tắt, dẫn tới App Store khi chưa cài |
 | `App/Guide` | Hướng dẫn cử chỉ có hình động |
 | `App/Design` | Màu, kiểu nút và các hình minh hoạ động dùng chung (tự vẽ; đứng yên khi bật Giảm chuyển động) |

@@ -34,7 +34,7 @@ final class RemoteScreenView: UIView {
         pointerDevice = PointerDeviceController(screen: self)
         isAccessibilityElement = true
         accessibilityTraits = .allowsDirectInteraction
-        accessibilityLabel = String(localized: "Màn hình máy tính")
+        accessibilityLabel = String(localized: "Màn hình máy tính", bundle: AppLanguageChoice.current.bundle)
     }
 
     @available(*, unavailable) required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }

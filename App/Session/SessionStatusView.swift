@@ -4,6 +4,7 @@ import SwiftUI
 struct SessionStatusView: View {
     let session: RemoteSession
     let onClose: () -> Void
+    @Environment(TailscaleControl.self) private var tailscale
     @State private var isSlow = false
 
     var body: some View {
@@ -27,6 +28,10 @@ struct SessionStatusView: View {
         }
         .background(.black)
         .animation(.smooth(duration: 0.35), value: session.phase)
+        .onChange(of: tailscale.state) { _, state in
+            // Switched on while the failure is showing: try again without another tap.
+            if state == .on, session.phase == .ended(.unreachable), session.host.address.mode == .tailscale { session.start() }
+        }
         .task(id: session.phase) {
             isSlow = false
             guard isWorking else { return }
@@ -34,6 +39,8 @@ struct SessionStatusView: View {
             if !Task.isCancelled { withAnimation { isSlow = true } }
         }
     }
+
+    private var needsTailscale: Bool { session.host.address.mode == .tailscale && tailscale.state != .on }
 
     private var isWorking: Bool {
         switch session.phase {
@@ -50,7 +57,15 @@ struct SessionStatusView: View {
             case .confirmsTakeover:
                 Button("Đổi chiều điều khiển", action: session.takeOver).buttonStyle(.primary)
             case .ended(let reason) where reason != .sameDevice:
-                Button { session.start() } label: { Label("Kết nối lại", systemImage: "arrow.clockwise") }.buttonStyle(.primary)
+                if reason == .unreachable, needsTailscale {
+                    Button(action: tailscale.toggle) {
+                        Label(tailscale.state == .missing ? "Cài Tailscale" : "Bật Tailscale", systemImage: tailscale.state == .missing ? "arrow.down.circle" : "power")
+                    }
+                    .buttonStyle(.primary)
+                    Button("Kết nối lại", action: session.start).buttonStyle(.secondary)
+                } else {
+                    Button { session.start() } label: { Label("Kết nối lại", systemImage: "arrow.clockwise") }.buttonStyle(.primary)
+                }
                 if reason == .unreachable, session.host.address.mode == .direct, let url = URL(string: UIApplication.openSettingsURLString) {
                     Link("Mở Cài đặt", destination: url).buttonStyle(.secondary)
                 }
@@ -94,6 +109,8 @@ struct SessionStatusView: View {
             Content(scene: .stopped("eye.slash.fill", .orange), title: "Máy tính chưa cho phép ghi màn hình", detail: "Bật quyền Ghi màn hình cho Xremote trong Cài đặt hệ thống của máy tính.")
         case .unsupportedHost:
             Content(scene: .stopped("questionmark", .orange), title: "Địa chỉ này không phải máy chạy Xremote")
+        case .unreachable where needsTailscale:
+            Content(scene: .stopped("network.slash", .orange), title: tailscale.state == .missing ? "Chưa có Tailscale" : "Tailscale đang tắt", detail: "Máy tính này chỉ kết nối được qua Tailscale.")
         case .unreachable:
             Content(
                 scene: .stopped("wifi.exclamationmark", .red), title: "Không kết nối được",

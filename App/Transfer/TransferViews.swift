@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Offers files copied on the computer, and shows the transfer in progress.
 struct TransferBanner: View {
+    @Environment(\.locale) private var locale
     let transfers: FileTransfers
     let onShowList: () -> Void
 
@@ -36,7 +37,7 @@ struct TransferBanner: View {
     }
 
     private var size: String {
-        transfers.offered.reduce(Int64(0)) { $0 + max(0, $1.size) }.formatted(.byteCount(style: .file))
+        transfers.offered.reduce(Int64(0)) { $0 + max(0, $1.size) }.formatted(.byteCount(style: .file).locale(locale))
     }
 }
 

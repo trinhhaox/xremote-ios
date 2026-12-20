@@ -57,6 +57,16 @@
         }
       }
     },
+    "Bấm Tạo phím tắt bên dưới." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Create shortcut below."
+          }
+        }
+      }
+    },
     "Bấm chuột" : {
       "localizations" : {
         "en" : {
@@ -77,6 +87,16 @@
         }
       }
     },
+    "Bật Tailscale" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Tailscale"
+          }
+        }
+      }
+    },
     "Bật kết nối trực tiếp trong Xremote trên máy tính, rồi quét mã QR." : {
       "localizations" : {
         "en" : {
@@ -93,6 +113,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on Screen Recording for Xremote in System Settings on the computer."
+          }
+        }
+      }
+    },
+    "Bật tắt Tailscale" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Tailscale on or off"
+          }
+        }
+      }
+    },
+    "Bật tắt ngay trong Xremote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch it right here in Xremote"
+          }
+        }
+      }
+    },
+    "Bật để kết nối khi khác mạng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn it on to connect from other networks."
           }
         }
       }
@@ -193,6 +243,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Virtual mouse"
+          }
+        }
+      }
+    },
+    "Chưa chạy được phím tắt. Kiểm tra lại tên và tác vụ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The shortcut did not run. Check its name and action."
+          }
+        }
+      }
+    },
+    "Chưa có Tailscale" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailscale is not installed"
           }
         }
       }
@@ -337,6 +407,16 @@
         }
       }
     },
+    "Cài Tailscale" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Tailscale"
+          }
+        }
+      }
+    },
     "Cài Tailscale trên cả hai máy và đăng nhập cùng tài khoản, rồi chép địa chỉ trong Xremote trên máy tính." : {
       "localizations" : {
         "en" : {
@@ -373,6 +453,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On the same Wi-Fi"
+          }
+        }
+      }
+    },
+    "Cần có để kết nối khi khác mạng. Miễn phí cho cá nhân." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needed to connect from other networks. Free for personal use."
           }
         }
       }
@@ -743,6 +833,16 @@
         }
       }
     },
+    "Kết nối được từ mọi nơi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can connect from anywhere."
+          }
+        }
+      }
+    },
     "Lâu hơn bình thường. Kiểm tra máy tính có đang bật không." : {
       "localizations" : {
         "en" : {
@@ -839,6 +939,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The computer has no display"
+          }
+        }
+      }
+    },
+    "Máy tính này chỉ kết nối được qua Tailscale." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This computer is only reachable through Tailscale."
           }
         }
       }
@@ -1023,6 +1133,16 @@
         }
       }
     },
+    "Mở Tailscale" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Tailscale"
+          }
+        }
+      }
+    },
     "Mở Xremote trên máy tính" : {
       "localizations" : {
         "en" : {
@@ -1049,6 +1169,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open the lid or plug in a display, then try again."
+          }
+        }
+      }
+    },
+    "Ngôn ngữ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
           }
         }
       }
@@ -1153,6 +1283,16 @@
         }
       }
     },
+    "Sao chép tên" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy name"
+          }
+        }
+      }
+    },
     "Sẵn sàng" : {
       "localizations" : {
         "en" : {
@@ -1166,12 +1306,42 @@
     "Tailscale" : {
       "shouldTranslate" : false
     },
+    "Tailscale đang bật" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailscale is on"
+          }
+        }
+      }
+    },
+    "Tailscale đang tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailscale is off"
+          }
+        }
+      }
+    },
     "Thay đổi có hiệu lực từ lần kết nối sau." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Changes apply the next time you connect."
+          }
+        }
+      }
+    },
+    "Theo hệ thống" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
           }
         }
       }
@@ -1272,6 +1442,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Computer name"
+          }
+        }
+      }
+    },
+    "Tìm Tailscale, chọn tác vụ Toggle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for Tailscale and choose the Toggle action."
+          }
+        }
+      }
+    },
+    "Tạo một phím tắt, chỉ làm một lần." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a shortcut. You only do this once."
+          }
+        }
+      }
+    },
+    "Tạo phím tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create shortcut"
           }
         }
       }
@@ -1382,6 +1582,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Forward delete"
+          }
+        }
+      }
+    },
+    "iOS chỉ cho bật tắt trong ứng dụng Tailscale. Gạt công tắc ở đó rồi quay lại đây." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS only lets the Tailscale app do this. Flip the switch there, then come back."
           }
         }
       }
@@ -1556,6 +1766,16 @@
         }
       }
     },
+    "Đã tạo xong, chạy thử" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created it, try it"
+          }
+        }
+      }
+    },
     "Đã tải xong. Lưu lại trước khi ngắt kết nối." : {
       "localizations" : {
         "en" : {
@@ -1582,6 +1802,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Point the frame at the QR code on the computer"
+          }
+        }
+      }
+    },
+    "Đặt tên đúng như dưới đây, rồi bấm Xong." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give it exactly this name, then tap Done."
           }
         }
       }

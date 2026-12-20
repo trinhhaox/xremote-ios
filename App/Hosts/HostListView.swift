@@ -8,6 +8,7 @@ struct HostListView: View {
     }
 
     @Environment(HostStore.self) private var store
+    @Environment(TailscaleControl.self) private var tailscale
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var monitor = HostMonitor()
@@ -25,7 +26,10 @@ struct HostListView: View {
             ScrollView {
                 Group {
                     if store.hosts.isEmpty {
-                        WelcomeView { sheet = .add(scans: true) } onType: { sheet = .add(scans: false) }
+                        VStack(spacing: 14) {
+                            WelcomeView { sheet = .add(scans: true) } onType: { sheet = .add(scans: false) }
+                            TailscaleCard()
+                        }
                     } else {
                         computers
                     }
@@ -54,17 +58,27 @@ struct HostListView: View {
             case .guide: GestureGuideView()
             }
         }
+        .sheet(isPresented: isShowingTailscaleHelp) { TailscaleHelpView() }
+        .onChange(of: scenePhase) { if scenePhase == .active { tailscale.refresh() } }
         .fullScreenCover(item: $opened) { SessionView(host: $0, store: store) }
         .modifier(HostAlerts(
             waitingForConsent: $waitingForConsent, wakeMessage: $wakeMessage, renamed: $renamed, removed: $removed, newName: $newName,
             onConsent: { acceptedPlainNetwork = true; opened = $0 }, onRename: rename, onRemove: { host in withAnimation { store.remove(host) } }
         ))
-        .task(id: "\(scenePhase == .active && opened == nil)-\(store.hosts.count)") {
+        .task(id: "\(scenePhase == .active && opened == nil)-\(store.hosts.count)-\(tailscale.state)") {
             guard scenePhase == .active, opened == nil else { return }
             await monitor.watch(store)
         }
         .onAppear(perform: openFromLaunchArguments)
     }
+
+    /// Settings and the session show the help themselves while they cover this screen.
+    private var isShowingTailscaleHelp: Binding<Bool> {
+        Binding { tailscale.isShowingHelp && sheet == nil && opened == nil } set: { tailscale.isShowingHelp = $0 }
+    }
+
+    private var usesTailscale: Bool { store.hosts.contains { $0.address.mode == .tailscale } }
+    private func needsTailscale(_ host: SavedHost) -> Bool { host.address.mode == .tailscale && tailscale.state != .on }
 
     /// The computer used last comes first.
     private var sortedHosts: [SavedHost] {
@@ -73,9 +87,10 @@ struct HostListView: View {
 
     private var computers: some View {
         VStack(spacing: 14) {
+            if usesTailscale { TailscaleCard() }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 14, alignment: .top)], spacing: 14) {
                 ForEach(sortedHosts) { host in
-                    HostCard(host: host, presence: monitor.presence(of: host)) { perform($0, on: host) }
+                    HostCard(host: host, presence: monitor.presence(of: host), needsTailscale: needsTailscale(host)) { perform($0, on: host) }
                 }
             }
             Button { sheet = .guide } label: { guideCard }.buttonStyle(.card)
@@ -110,6 +125,7 @@ struct HostListView: View {
     private func perform(_ action: HostAction, on host: SavedHost) {
         switch action {
         case .connect: open(host)
+        case .turnOnTailscale: tailscale.toggle()
         case .wake: Task { wakeMessage = await monitor.wake(host, store: store) }
         case .rename:
             newName = host.name

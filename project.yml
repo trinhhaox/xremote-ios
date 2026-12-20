@@ -40,6 +40,12 @@ targets:
         NSCameraUsageDescription: Xremote dùng camera để quét mã QR hiện trên máy tính của bạn.
         # Never requested: the app only plays sound, but WebRTC contains recording code and Apple then requires a text.
         NSMicrophoneUsageDescription: Xremote chỉ phát âm thanh từ máy tính, không thu âm bằng micro.
+        # Only to see whether Tailscale is installed.
+        LSApplicationQueriesSchemes: [tailscale]
+        # The Shortcuts app returns here after switching Tailscale.
+        CFBundleURLTypes:
+          - CFBundleURLName: vn.xox.xremote.ios
+            CFBundleURLSchemes: [xremote]
         LSApplicationCategoryType: public.app-category.utilities
         # Direct connections use plain HTTP, but only to private and Tailscale (100.64.0.0/10) addresses.
         NSAppTransportSecurity:

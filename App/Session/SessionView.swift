@@ -9,6 +9,7 @@ struct SessionView: View {
     @State private var isPickingPhotos = false
     @State private var isShowingTransfers = false
     @State private var photos: [PhotosPickerItem] = []
+    @Environment(TailscaleControl.self) private var tailscale
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -52,6 +53,7 @@ struct SessionView: View {
             photos = []
         }
         .sheet(isPresented: $isShowingTransfers) { TransferListView(transfers: session.transfers).preferredColorScheme(.dark) }
+        .sheet(isPresented: Bindable(tailscale).isShowingHelp) { TailscaleHelpView().preferredColorScheme(.dark) }
         .sheet(isPresented: $isShowingGuide) { GestureGuideView().preferredColorScheme(.dark) }
         .animation(.smooth(duration: 0.35), value: session.phase.showsVideo)
         .environment(\.colorScheme, .dark)
@@ -99,11 +101,12 @@ struct SessionView: View {
                     .transition(reduceMotion ? .opacity : .scale(scale: 0.3, anchor: .bottomTrailing).combined(with: .opacity))
                 }
             } else {
-                HStack(spacing: 10) {
+                // The mouse sits at the edge, under the right thumb.
+                HStack(alignment: .bottom, spacing: 12) {
+                    ControlBar(onKeyboard: composer.toggleKeyboard) { setPanel(open: true) }
                     if showsMouse, session.canControl {
                         VirtualMouse(screen: screen).frame(width: VirtualMouseView.size.width, height: VirtualMouseView.size.height)
                     }
-                    ControlBar(onKeyboard: composer.toggleKeyboard) { setPanel(open: true) }
                 }
                 .padding()
                 .transition(.opacity)

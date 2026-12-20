@@ -9,7 +9,7 @@ struct GestureScene: View {
             GesturePainter(context: context, size: size, time: time).paint(gesture)
         }
         .background(
-            LinearGradient(colors: [Color(red: 0.09, green: 0.27, blue: 0.21), Color(red: 0.04, green: 0.12, blue: 0.11)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [Color(red: 0.16, green: 0.15, blue: 0.38), Color(red: 0.06, green: 0.06, blue: 0.16)], startPoint: .topLeading, endPoint: .bottomTrailing)
         )
         .clipShape(.rect(cornerRadius: 14))
     }
@@ -19,7 +19,7 @@ private struct GesturePainter {
     let context: GraphicsContext
     let size: CGSize
     let time: Double
-    private let green = Color(red: 0.24, green: 0.82, blue: 0.58)
+    private let accent = Color(red: 0.51, green: 0.55, blue: 0.97)
 
     func paint(_ gesture: ScreenGesture) {
         switch gesture {
@@ -59,7 +59,7 @@ private struct GesturePainter {
         if scrolled == 0 {
             let area = CGRect(x: rect.maxX - unit * 5.2, y: rect.maxY - unit * 2.4, width: unit * 4.2, height: unit * 1.6)
             page.fill(area, radius: unit * 0.5, .white.opacity(0.28))
-            page.fill(area, radius: unit * 0.5, green.opacity(button))
+            page.fill(area, radius: unit * 0.5, accent.opacity(button))
         }
     }
 
@@ -75,7 +75,7 @@ private struct GesturePainter {
         let button = CGPoint(x: window.maxX - unit * 3.1, y: window.maxY - unit * 1.6)
         let press = Motion.hold(time, 0.35, 0.5)
         drawWindow(window, button: Motion.hold(time, 0.38, 0.85, ramp: 0.08))
-        context.ripple(at: button, (time - 0.4) / 0.25, color: green)
+        context.ripple(at: button, (time - 0.4) / 0.25, color: accent)
         if under {
             context.finger(at: Motion.mix(at(0.95, 0.95), button, Motion.ease(time, 0.08, 0.33)), press: press, opacity: presence)
         } else {
@@ -92,10 +92,10 @@ private struct GesturePainter {
         var menu = context
         menu.opacity = open
         let rect = CGRect(x: tip.x + 8, y: tip.y + 6, width: size.width * 0.26, height: size.height * 0.42 * (0.7 + 0.3 * open))
-        menu.fill(rect, radius: 6, Color(red: 0.16, green: 0.36, blue: 0.29))
+        menu.fill(rect, radius: 6, Color(red: 0.22, green: 0.22, blue: 0.46))
         for index in 0..<3 {
             let line = CGRect(x: rect.minX + 8, y: rect.minY + rect.height * (0.17 + 0.29 * Double(index)), width: rect.width - (index == 1 ? 28 : 16), height: 5)
-            menu.fill(line, radius: 2.5, index == 0 ? green : .white.opacity(0.6))
+            menu.fill(line, radius: 2.5, index == 0 ? accent : .white.opacity(0.6))
         }
         context.pointer(at: tip, height: 22)
         for x in [0.78, 0.9] {
@@ -109,13 +109,13 @@ private struct GesturePainter {
         let offset = CGPoint(x: size.width * 0.22 * slide, y: size.height * 0.16 * slide)
         let rect = CGRect(x: size.width * 0.1, y: size.height * 0.12, width: size.width * 0.46, height: size.height * 0.56).offsetBy(dx: offset.x, dy: offset.y)
         drawWindow(rect)
-        context.outline(rect, radius: rect.height * 0.09, green.opacity(Motion.hold(time, 0.3, 0.85)), width: 2)
+        context.outline(rect, radius: rect.height * 0.09, accent.opacity(Motion.hold(time, 0.3, 0.85)), width: 2)
         let finger = CGPoint(x: rect.midX + 10, y: rect.minY + rect.height * 0.42)
         context.finger(at: finger, press: held, opacity: presence)
         let wait = Motion.ease(time, 0.12, 0.32) * (1 - Motion.ease(time, 0.8, 0.86))
         var ring = Path()
         ring.addArc(center: finger, radius: 19, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * wait), clockwise: false)
-        context.stroke(ring, with: .color(green), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+        context.stroke(ring, with: .color(accent), style: StrokeStyle(lineWidth: 3, lineCap: .round))
     }
 
     private func zoom() {
@@ -152,11 +152,11 @@ private struct GesturePainter {
         let shown = Motion.ease(time, 0.24, 0.36) - Motion.ease(time, 0.78, 0.9)
         let field = CGRect(x: size.width * 0.18, y: size.height * 0.16, width: size.width * 0.64, height: size.height * 0.2)
         context.fill(field, radius: 7, .white.opacity(0.14))
-        context.outline(field, radius: 7, shown > 0.5 ? green : .white.opacity(0.4), width: 2)
+        context.outline(field, radius: 7, shown > 0.5 ? accent : .white.opacity(0.4), width: 2)
         let typed = Motion.ease(time, 0.42, 0.6) * (1 - Motion.ease(time, 0.94, 1))
         context.fill(CGRect(x: field.minX + 10, y: field.midY - 3, width: field.width * 0.5 * typed, height: 6), radius: 3, .white.opacity(0.75))
         let board = CGRect(x: 0, y: size.height * (1.02 - 0.5 * shown), width: size.width, height: size.height * 0.55)
-        context.fill(board, radius: 10, Color(red: 0.13, green: 0.3, blue: 0.25))
+        context.fill(board, radius: 10, Color(red: 0.19, green: 0.19, blue: 0.41))
         for row in 0..<3 {
             let keys = [9, 8, 6][row], gap = 4.0
             let width = (size.width - 20 - gap * 8) / 9, height = (board.height - 24) / 3 - gap

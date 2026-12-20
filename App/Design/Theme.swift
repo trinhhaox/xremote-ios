@@ -4,7 +4,8 @@ import UIKit
 extension Color {
     static let brand = Color("Brand")
     /// Readable on the brand colour, which is dark in light mode and bright in dark mode.
-    static let onBrand = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white })
+    /// Indigo is dark enough in both appearances to carry white text.
+    static let onBrand = Color.white
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
 }
 

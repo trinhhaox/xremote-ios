@@ -34,8 +34,10 @@ enum SettingKey {
     static let showsMouse = "pointer.virtualMouse"
     static let copiesClipboard = "clipboard.fromComputer"
     static let showsStatistics = "session.showsStatistics"
+    static let hasTailscaleShortcut = "tailscale.hasShortcut"
     static let hasSeenGuide = "guide.seen"
     static let acceptedPlainNetwork = "direct.acceptedWarning"
+    static let language = "app.language"
 }
 
 /// The values a session starts with.
