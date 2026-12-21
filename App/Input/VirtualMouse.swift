@@ -30,11 +30,17 @@ final class VirtualMouseView: UIView {
     private let left: MouseKey
     private let right: MouseKey
     private let wheel: MouseWheel
+    private let lock = MouseLock()
+    /// The wheel answers touches this far beside its drawn edge, so a thumb that lands a little off still scrolls.
+    private static let wheelSlack: CGFloat = 14
+    /// Right after a scroll the thumb tends to come back less precisely, so the wheel claims a wider strip for a moment.
+    private static let rescrollSlack: CGFloat = 24
+    private static let rescrollWindow: TimeInterval = 0.6
 
     init(screen: ScreenHandle) {
-        left = MouseKey(button: .left, label: String(localized: "Chuột trái", bundle: AppLanguageChoice.current.bundle), screen: screen)
-        right = MouseKey(button: .right, label: String(localized: "Chuột phải", bundle: AppLanguageChoice.current.bundle), screen: screen)
-        wheel = MouseWheel(screen: screen)
+        left = MouseKey(button: .left, label: String(localized: "Chuột trái", bundle: AppLanguageChoice.current.bundle), screen: screen, lock: lock)
+        right = MouseKey(button: .right, label: String(localized: "Chuột phải", bundle: AppLanguageChoice.current.bundle), screen: screen, lock: lock)
+        wheel = MouseWheel(screen: screen, lock: lock)
         super.init(frame: CGRect(origin: .zero, size: Self.size))
         body.backgroundColor = UIColor.black.withAlphaComponent(0.25)
         body.isUserInteractionEnabled = false
@@ -88,7 +94,7 @@ final class VirtualMouseView: UIView {
         right.frame = CGRect(x: bounds.midX, y: 0, width: bounds.midX, height: split)
         // Each button is clipped to the body, so pressing lights up only inside the mouse.
         for key in [left, right] { key.layer.mask = clip(path, offset: key.frame.origin) }
-        wheel.frame = CGRect(x: bounds.midX - 17, y: 12, width: 34, height: split - 24)
+        wheel.frame = CGRect(x: bounds.midX - MouseWheel.width / 2, y: 10, width: MouseWheel.width, height: split - 20)
         outline.path = path.cgPath
         layer.shadowPath = path.cgPath
         let lines = UIBezierPath()
@@ -100,6 +106,15 @@ final class VirtualMouseView: UIView {
         seams.mask = clip(path, offset: .zero)
     }
 
+    /// Gives touches near the wheel to the wheel, so scrolling never presses a button and moves the pointer.
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard isUserInteractionEnabled, !isHidden, alpha > 0.01, self.point(inside: point, with: event) else { return nil }
+        let recent = ProcessInfo.processInfo.systemUptime - lock.wheelLiftedAt < Self.rescrollWindow
+        let slack = recent ? Self.rescrollSlack : Self.wheelSlack
+        if wheel.frame.insetBy(dx: -slack, dy: -8).contains(point) { return wheel }
+        return super.hitTest(point, with: event)
+    }
+
     private func clip(_ path: UIBezierPath, offset: CGPoint) -> CAShapeLayer {
         let layer = CAShapeLayer()
         layer.path = path.cgPath
@@ -108,14 +123,22 @@ final class VirtualMouseView: UIView {
     }
 }
 
+/// Lets only one part of the mouse be used at a time, so a thumb resting on a button cannot disturb a scroll.
+private final class MouseLock {
+    weak var holder: UIView?
+    var wheelLiftedAt: TimeInterval = 0
+}
+
 /// Follows one finger from touch to lift, also when it leaves the control.
 private class MouseControl: UIView {
     let screen: ScreenHandle
+    let lock: MouseLock
     let haptic = UIImpactFeedbackGenerator(style: .light)
     private var finger: UITouch?
 
-    init(label: String, screen: ScreenHandle) {
+    init(label: String, screen: ScreenHandle, lock: MouseLock) {
         self.screen = screen
+        self.lock = lock
         super.init(frame: .zero)
         showFinger(false)
         isAccessibilityElement = true
@@ -134,8 +157,9 @@ private class MouseControl: UIView {
     func showFinger(_ isDown: Bool) { backgroundColor = UIColor.white.withAlphaComponent(isDown ? 0.3 : restingAlpha) }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard finger == nil, let touch = touches.first else { return }
+        guard finger == nil, lock.holder == nil, let touch = touches.first else { return }
         finger = touch
+        lock.holder = self
         showFinger(true)
         haptic.impactOccurred()
         screen.view?.onInteraction?()
@@ -164,6 +188,7 @@ private class MouseControl: UIView {
 
     private func lift(at time: TimeInterval) {
         finger = nil
+        if lock.holder === self { lock.holder = nil }
         showFinger(false)
         ended(at: time)
     }
@@ -174,9 +199,9 @@ private final class MouseKey: MouseControl {
     private var travel = CGPoint.zero
     private var isDragging = false
 
-    init(button: MouseButton, label: String, screen: ScreenHandle) {
+    init(button: MouseButton, label: String, screen: ScreenHandle, lock: MouseLock) {
         self.button = button
-        super.init(label: label, screen: screen)
+        super.init(label: label, screen: screen, lock: lock)
         accessibilityTraits = .button
     }
 
@@ -203,6 +228,7 @@ private final class MouseKey: MouseControl {
 }
 
 private final class MouseWheel: MouseControl {
+    static let width: CGFloat = 40
     /// The wheel is short, so it turns further than the finger moves.
     private static let gain: CGFloat = 3
     private static let notch: CGFloat = 9
@@ -213,11 +239,11 @@ private final class MouseWheel: MouseControl {
     private var velocity: CGFloat = 0
     private var lastMove: TimeInterval = 0
 
-    init(screen: ScreenHandle) {
-        super.init(label: String(localized: "Con lăn", bundle: AppLanguageChoice.current.bundle), screen: screen)
+    init(screen: ScreenHandle, lock: MouseLock) {
+        super.init(label: String(localized: "Con lăn", bundle: AppLanguageChoice.current.bundle), screen: screen, lock: lock)
         accessibilityTraits = .adjustable
         clipsToBounds = true
-        layer.cornerRadius = 17
+        layer.cornerRadius = Self.width / 2
         layer.cornerCurve = .continuous
         layer.borderWidth = 1
         layer.borderColor = UIColor.white.withAlphaComponent(0.3).cgColor
@@ -259,6 +285,7 @@ private final class MouseWheel: MouseControl {
     }
 
     override func ended(at time: TimeInterval) {
+        lock.wheelLiftedAt = time
         guard time - lastMove < 0.08, abs(velocity) > 150 else { return }
         screen.view?.glide(CGPoint(x: 0, y: velocity * Self.gain))
     }
